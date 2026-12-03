@@ -8,6 +8,9 @@ Content-Type: application/json
 
 {"title": "클린 코드", "author": "로버트 마틴", "price": 33000}
 
+### 목록 (최신순)
+GET {{books}}?limit=20&offset=0
+
 ### 조회
 GET {{books}}/{{bookId}}
 

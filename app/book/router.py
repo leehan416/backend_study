@@ -1,10 +1,16 @@
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 
 from app.book import service
 from app.book.model import BookNotFoundError, InvalidBookError
-from app.book.schemas import BookRequest, BookResponse, BookUpdateRequest
+from app.book.schemas import (
+    MAX_INT32,
+    BookRequest,
+    BookResponse,
+    BookUpdateRequest,
+)
 from app.middleware.deps import SessionDep
 
 router = APIRouter(prefix="/books", tags=["books"])
@@ -21,6 +27,16 @@ def create_book_api(request: BookRequest, session: SessionDep):
         )
     except InvalidBookError as error:
         raise HTTPException(422, str(error)) from error
+
+
+# list
+@router.get("", response_model=list[BookResponse])
+def list_books_api(
+    session: SessionDep,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0, le=MAX_INT32)] = 0,
+):
+    return service.list_books(session, limit, offset)
 
 
 # read

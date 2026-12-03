@@ -40,6 +40,16 @@ class BookApiTest(unittest.TestCase):
             (found.title, found.author, found.price), ("클린 코드", "마틴", 33000)
         )
 
+    def test_list_is_newest_first_and_paged(self):
+        self.assertEqual(router.list_books_api(self.session), [])
+        first, second, third = self.create(), self.create(), self.create()
+
+        page = router.list_books_api(self.session, limit=2, offset=0)
+        rest = router.list_books_api(self.session, limit=2, offset=2)
+
+        self.assertEqual(page, [third, second])
+        self.assertEqual(rest, [first])
+
     def test_update(self):
         book = self.create()
         request = BookUpdateRequest(id=book.id, title="새 제목", author="저자", price=0)

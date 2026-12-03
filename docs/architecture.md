@@ -104,6 +104,6 @@ A rule that must hold however the object is created belongs in the model, even i
 
 | Context | Path | Aggregate root | Status |
 |---------|------|----------------|--------|
-| book | `/api/v1/books` | `Book` | Create, read one, update, delete |
+| book | `/api/v1/books` | `Book` | Create, list, read one, update, delete |
 
 Update this table when adding a domain or deciding on an aggregate.

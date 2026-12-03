@@ -23,6 +23,10 @@ def get_book(session: Session, book_id: UUID) -> Book:
     return book
 
 
+def list_books(session: Session, limit: int, offset: int) -> list[Book]:
+    return repository.find_all(session, limit, offset)
+
+
 def update_book(
     session: Session, book_id: UUID, title: str, author: str, price: int
 ) -> Book:
