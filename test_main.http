@@ -1,11 +1,27 @@
-# Test your FastAPI endpoints
+@books = http://127.0.0.1:8000/api/v1/books
+# 등록 응답의 id를 붙여 넣는다
+@bookId = 00000000-0000-7000-8000-000000000000
 
-GET http://127.0.0.1:8000/
-Accept: application/json
+### 등록
+POST {{books}}
+Content-Type: application/json
 
-###
+{"title": "클린 코드", "author": "로버트 마틴", "price": 33000}
 
-GET http://127.0.0.1:8000/hello/User
-Accept: application/json
+### 조회
+GET {{books}}/{{bookId}}
 
-###
+### 수정
+PUT {{books}}
+Content-Type: application/json
+
+{"id": "{{bookId}}", "title": "클린 아키텍처", "author": "로버트 마틴", "price": 29000}
+
+### 삭제
+DELETE {{books}}/{{bookId}}
+
+### 잘못된 값 (422)
+POST {{books}}
+Content-Type: application/json
+
+{"title": " ", "author": "로버트 마틴", "price": -1}

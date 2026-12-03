@@ -14,6 +14,7 @@ ALLOWED_ORIGINS = os.getenv(
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DATA_DIR / 'app.db'}")
 
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
+NO_COLOR = bool(os.getenv("NO_COLOR"))
 LOG_FILE = DATA_DIR / "logs" / "app.log"
 LOG_MAX_BYTES = 10 * 1024 * 1024
 LOG_BACKUP_COUNT = 5

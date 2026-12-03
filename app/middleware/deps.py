@@ -8,9 +8,10 @@ from app.middleware.database import SessionLocal
 
 
 def get_session() -> Iterator[Session]:
-    """commit은 service가 한다. commit 없이 끝나면 롤백된다."""
-    with SessionLocal() as session:
+    """요청이 정상으로 끝나면 commit, 예외가 나면 rollback 한다."""
+    with SessionLocal.begin() as session:
         yield session
 
 
-SessionDep = Annotated[Session, Depends(get_session)]
+# scope="function": 응답을 보내기 전에 commit 한다. 기본값이면 commit이 실패해도 200이 나간다
+SessionDep = Annotated[Session, Depends(get_session, scope="function")]

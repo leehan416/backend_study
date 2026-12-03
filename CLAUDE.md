@@ -6,6 +6,7 @@ FastAPI study project: SQLAlchemy ORM on SQLite, Alembic migrations.
 - Apply migrations: `uv run alembic upgrade head`
 - Create a migration: `uv run alembic revision --autogenerate -m "<message>"`
 - Lint: `uv run ruff check .`
+- Test: `uv run python -m unittest`
 
 ## Read first
 

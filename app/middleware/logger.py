@@ -29,16 +29,22 @@ class SpringFormatter(logging.Formatter):
         return super().formatMessage(record)
 
 
+def hide_successful_get(record: logging.LogRecord) -> bool:
+    _client, method, _path, _http_version, status = record.args
+    return method != "GET" or status >= 400
+
+
 def setup_logger() -> None:
     """도메인에서는 logging.getLogger("book") 처럼 도메인 이름으로 꺼내 쓴다."""
     settings.LOG_FILE.parent.mkdir(exist_ok=True)
     logging.addLevelName(logging.WARNING, "WARN")
     logging.addLevelName(logging.CRITICAL, "FATAL")
 
-    console = logging.StreamHandler()
-    console.setFormatter(SpringFormatter(PLAIN_FORMAT))
-    if sys.stderr.isatty():
-        console.setFormatter(SpringFormatter(COLOR_FORMAT))
+    # IDE 콘솔은 stderr를 전부 빨갛게 칠하므로 stdout으로 보낸다
+    console = logging.StreamHandler(sys.stdout)
+    console.setFormatter(SpringFormatter(COLOR_FORMAT))
+    if settings.NO_COLOR:
+        console.setFormatter(SpringFormatter(PLAIN_FORMAT))
 
     # ponytail: 단일 프로세스 전용, uvicorn --workers 2 이상이면 stdout 수집으로 교체
     file = RotatingFileHandler(
@@ -56,3 +62,4 @@ def setup_logger() -> None:
         uvicorn_logger = logging.getLogger(name)
         uvicorn_logger.handlers.clear()
         uvicorn_logger.propagate = True
+    logging.getLogger("uvicorn.access").addFilter(hide_successful_get)

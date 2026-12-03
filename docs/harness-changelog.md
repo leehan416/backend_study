@@ -12,3 +12,7 @@
 | 2026-12-03 | Added document size limits (main 30 KB, supporting 14 KB) | hooks/doc_size.py, settings.json | User request |
 | 2026-12-03 | Added the `open-code-review-delegate` skill (alibaba/open-code-review, unmodified) | skills, api-reviewer | User request |
 | 2026-12-03 | Added the `clean-code` skill (davila7/claude-code-templates, adapted to Python) | skills, domain-feature | User request |
+| 2026-12-03 | Moved the commit from the service to `get_session` | architecture.md | User request |
+| 2026-12-03 | Added the `app/common` shared kernel and `BaseEntity` rules | architecture.md | User request |
+| 2026-12-03 | Changed the `BaseEntity` primary key to UUIDv7 | architecture.md | User request |
+| 2026-12-03 | Added unit tests to the verification step | domain-feature, architecture.md, CLAUDE.md | User request |
