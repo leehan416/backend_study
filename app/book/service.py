@@ -2,6 +2,7 @@ import logging
 from uuid import UUID
 
 from sqlalchemy.orm import Session
+from sqlalchemy.orm.exc import StaleDataError
 
 from app.book import repository
 from app.book.model import Book, BookNotFoundError
@@ -32,7 +33,11 @@ def update_book(
 ) -> Book:
     book = get_book(session, book_id)
     book.update(title=title, author=author, price=price)
-    repository.save(session, book)
+    try:
+        repository.save(session, book)
+    except StaleDataError as error:
+        # 조회한 뒤 다른 요청이 먼저 삭제했다
+        raise BookNotFoundError(f"book not found: {book_id}") from error
     logger.info("책 수정 id=%s", book.id)
     return book
 

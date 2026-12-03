@@ -14,14 +14,8 @@ class BookRequest(BaseModel):
     price: int = Field(ge=0, le=MAX_INT32)
 
 
-class BookUpdateRequest(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
-
+class BookUpdateRequest(BookRequest):
     id: UUID
-    title: str = Field(min_length=1, max_length=200)
-    author: str = Field(min_length=1, max_length=100)
-    price: int = Field(ge=0, le=MAX_INT32)
-
 
 
 class BookResponse(BaseModel):
